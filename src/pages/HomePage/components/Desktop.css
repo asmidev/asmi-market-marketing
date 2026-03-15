@@ -1,0 +1,346 @@
+/* ============================================
+   EcommerceDesktop — 3D Laptop Component Styles
+   ============================================ */
+
+@keyframes float-desktop {
+	0%, 100% { transform: rotateY(-18deg) rotateX(8deg) translateY(-25px); }
+	50% { transform: rotateY(-18deg) rotateX(8deg) translateY(-39px); }
+}
+
+@keyframes ed-blink {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.3; }
+}
+
+@keyframes ed-bar-rise {
+	from { transform: scaleY(0); }
+	to { transform: scaleY(1); }
+}
+
+/* ── Scene ── */
+.ed-scene {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	perspective: 2000px;
+	width: 100%;
+	height: 100%;
+}
+
+/* ── Monitor Structure ── */
+.ed-monitor {
+	position: relative;
+	width: 680px;
+	height: 400px;
+	transform-style: preserve-3d;
+	transform: rotateY(-18deg) rotateX(8deg);
+	animation: float-desktop 8s ease-in-out infinite;
+}
+
+/* ── Screen (Lid) ── */
+.ed-screen-container {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	transform-style: preserve-3d;
+	z-index: 2;
+}
+
+.ed-screen-bezel {
+	position: absolute;
+	inset: 0;
+	background: #121216;
+	border-radius: 14px;
+	padding: 14px;
+	border: 1.5px solid rgba(255,255,255,0.08);
+	box-shadow: 
+		inset 0 0 50px rgba(0,0,0,0.9),
+		0 30px 60px rgba(0,0,0,0.6);
+	display: flex;
+}
+
+.ed-screen-content {
+	flex: 1;
+	background: #06060f;
+	border-radius: 8px;
+	overflow: hidden;
+	display: flex;
+	box-shadow: 0 0 30px rgba(99, 102, 241, 0.15);
+}
+
+.ed-camera {
+	position: absolute;
+	top: 7px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: #333;
+}
+
+.ed-screen-back {
+	position: absolute;
+	inset: 0;
+	background: #2a2a30;
+	border-radius: 14px;
+	transform: translateZ(-3px);
+}
+
+/* ── Stand Structure ── */
+.ed-stand {
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%) translateZ(-40px);
+	transform-style: preserve-3d;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-top: -5px; /* Pull stand up to tuck into monitor */
+}
+
+.ed-stand-neck {
+	width: 70px;
+	height: 140px; /* Increased height */
+	background: linear-gradient(90deg, #1a1a20 0%, #2a2a35 50%, #1a1a20 100%);
+	border-radius: 4px;
+	box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
+	transform: rotateX(-4deg);
+	position: relative;
+	z-index: -1;
+}
+
+.ed-stand-base {
+	width: 240px;
+	height: 160px;
+	background: linear-gradient(135deg, #1e1e24 0%, #111115 100%);
+	border-radius: 14px 14px 50px 50px;
+	margin-top: -70px; /* Deeper overlap to fix gap */
+	transform: rotateX(80deg) translateZ(-5px);
+	border: 1px solid rgba(255,255,255,0.06);
+	box-shadow: 
+		0 40px 80px rgba(0,0,0,0.7),
+		inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+/* ── Dashboard Layout ── */
+.ed-sidebar {
+	width: 50px;
+	background: rgba(255,255,255,0.02);
+	border-right: 1px solid rgba(255,255,255,0.05);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 16px 0;
+	gap: 20px;
+}
+
+.ed-logo {
+	color: #6366f1;
+	font-size: 20px;
+}
+
+.ed-nav-items {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.ed-nav-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: rgba(255,255,255,0.15);
+}
+
+.ed-nav-dot.active {
+	background: #6366f1;
+	box-shadow: 0 0 8px #6366f1;
+}
+
+.ed-user-avatar {
+	margin-top: auto;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #7c3aed, #3b82f6);
+}
+
+.ed-main {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	padding: 12px 16px;
+}
+
+.ed-topbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 16px;
+}
+
+.ed-search-bar {
+	width: 120px;
+	height: 12px;
+	background: rgba(255,255,255,0.05);
+	border-radius: 10px;
+}
+
+.ed-notifications {
+	font-size: 14px;
+	color: rgba(255,255,255,0.4);
+}
+
+/* ── Dashboard Content ── */
+.ed-dashboard {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.ed-row {
+	display: flex;
+	gap: 12px;
+}
+
+.ed-analytics {
+	flex: 1.2;
+	background: rgba(139, 92, 246, 0.08);
+	border: 1px solid rgba(139, 92, 246, 0.2);
+	border-radius: 12px;
+	padding: 12px;
+}
+
+.ed-card-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	margin-bottom: 20px;
+}
+
+.ed-label {
+	font-size: 8px;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: rgba(255,255,255,0.4);
+}
+
+.ed-value {
+	font-size: 18px;
+	font-weight: 700;
+	color: #fff;
+}
+
+.ed-badge {
+	background: rgba(139, 92, 246, 0.2);
+	border-radius: 6px;
+	padding: 2px 6px;
+	font-size: 9px;
+	color: #a78bfa;
+}
+
+.ed-bars {
+	display: flex;
+	align-items: flex-end;
+	gap: 6px;
+	height: 50px;
+}
+
+.ed-bar {
+	flex: 1;
+	border-radius: 2px 2px 0 0;
+	transform-origin: bottom;
+	animation: ed-bar-rise 1s ease-out both;
+}
+
+.ed-stats-grid {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.ed-stat-card {
+	background: rgba(255,255,255,0.03);
+	border: 1px solid rgba(255,255,255,0.05);
+	border-radius: 10px;
+	padding: 10px;
+}
+
+.ed-mega-value {
+	font-size: 16px;
+	font-weight: 800;
+	background: linear-gradient(90deg, #fff, #a78bfa);
+	background-clip: text;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	margin: 2px 0;
+}
+
+.ed-live-indicator {
+	font-size: 8px;
+	color: #34d399;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.ed-dot {
+	width: 5px;
+	height: 5px;
+	background: #34d399;
+	border-radius: 50%;
+	animation: ed-blink 1.5s infinite;
+}
+
+.ed-mini-stats {
+	display: flex;
+	gap: 8px;
+}
+
+.ed-mini-stats .ed-stat-card {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+}
+
+.ed-stat-icon { font-size: 12px; }
+.ed-stat-val { font-size: 12px; font-weight: 700; color: #60a5fa; }
+
+.ed-orders-panel {
+	background: rgba(255,255,255,0.02);
+	border-radius: 10px;
+	padding: 10px;
+	border: 1px solid rgba(255,255,255,0.04);
+}
+
+.ed-order-row {
+	display: flex;
+	justify-content: space-between;
+	font-size: 8px;
+	padding: 4px 0;
+	border-bottom: 1px solid rgba(255,255,255,0.02);
+}
+
+.ed-oname { color: rgba(255,255,255,0.6); }
+.ed-oprice { color: #a78bfa; font-weight: 600; }
+
+.ed-automation {
+	background: rgba(255,255,255,0.02);
+	border: 1px solid rgba(255,255,255,0.05);
+	border-radius: 12px;
+	padding: 12px;
+}
+
+.ed-node-rect {
+	transition: all 0.3s;
+}
+
+.ed-blink {
+	animation: ed-blink 2s infinite;
+}

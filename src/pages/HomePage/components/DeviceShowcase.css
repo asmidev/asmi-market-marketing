@@ -1,0 +1,82 @@
+/* ============================================
+   DeviceShowcase — Container & Indicator Styles
+   ============================================ */
+
+.ds-container {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 40px;
+}
+
+.ds-wrapper {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	will-change: transform, opacity, filter;
+}
+
+.ds-indicators {
+	display: flex;
+	gap: 12px;
+	padding: 12px 20px;
+	background: rgba(255, 255, 255, 0.03);
+	backdrop-filter: blur(10px);
+	border-radius: 99px;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	margin-top: -33px;
+	z-index: 10;
+}
+
+.ds-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.2);
+	border: none;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.ds-dot:hover {
+	background: rgba(255, 255, 255, 0.4);
+}
+
+.ds-dot.active {
+	background: #6366f1;
+	box-shadow: 0 0 10px rgba(99, 102, 241, 0.6);
+	transform: scale(1.2);
+}
+
+/* Adjustments for different device base sizes in the showcase */
+:global(.ds-wrapper .ed-scene) {
+	transform: scale(1.1);
+}
+
+:global(.ds-wrapper .et-scene) {
+	transform: scale(1.05);
+}
+
+@media (max-width: 1024px) {
+	:global(.ds-wrapper .ed-scene) {
+		transform: scale(0.8);
+	}
+	:global(.ds-wrapper .et-scene) {
+		transform: scale(0.9);
+	}
+}
+
+@media (max-width: 768px) {
+	:global(.ds-wrapper .ed-scene) {
+		transform: scale(0.6);
+	}
+	:global(.ds-wrapper .et-scene) {
+		transform: scale(0.7);
+	}
+}
